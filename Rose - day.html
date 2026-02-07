@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top,#ff758f,#ff1e56);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation: floatUp 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* Container */
+.box{
+  background:rgba(255,255,255,0.18);
+  margin:20px;
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter: blur(6px);
+}
+
+h1{font-size:32px;}
+p{font-size:18px;line-height:1.7;}
+
+.rose{font-size:70px;animation:float 2s infinite;}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+.teddy{
+  font-size:90px;
+  animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+button{
+  padding:14px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+}
+
+#nextBtn{background:#00ffcc;color:#000;}
+#yesBtn{background:#00ff99;color:#000;}
+#noBtn{
+  background:#ff0033;
+  color:white;
+  position:absolute;
+}
+
+footer{opacity:0.8;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<div class="rose">🌹</div>
+<h1>Happy Rose Day 💖</h1>
+<div class="teddy">🧸</div>
+
+<div class="box" id="content"></div>
+<button id="nextBtn" onclick="nextStep()">Next ➡️</button>
+
+<script>
+let step = 0;
+
+const steps = [
+`<h2>Step 1 🌹</h2>
+<p>
+Aaj Rose Day hai…  
+aur ye rose sirf ek phool nahi 🌹  
+ye wo feeling hai jo bina kahe  
+har din tum tak pahunchti rehti hai 💕  
+</p>`,
+
+`<h2>Step 2 💖</h2>
+<p>
+Kuch log zindagi me achanak aate hain,  
+par dheere-dheere  
+zindagi ka sabse khoobsurat hissa ban jaate hain ✨  
+Tum bilkul waise hi ho 💞
+</p>`,
+
+`<h2>Step 3 🧸</h2>
+<p>
+Jab tum muskurati ho,  
+toh lagta hai jaise duniya thodi aur soft ho gayi ho 💫  
+Is teddy ki tarah…  
+cute, warm aur hamesha saath dene wali 🤍
+</p>`,
+
+`<h2>Step 4 💭</h2>
+<p>
+Ye sirf Rose Day ka page nahi hai…  
+ye wo ehsaas hai  
+jo shayad main roz kehna chahta hoon,  
+par keh nahi paata 🌷  
+</p>`,
+
+`<h2>Step 5 ⏳</h2>
+<p>
+Waqt rukta nahi,  
+par kuch pal aise hote hain  
+jo dil me hamesha ke liye bas jaate hain 💓  
+Aaj ka din bhi unhi me se ek hai…
+</p>`,
+
+`<h2>Step 6 🌹</h2>
+<p>
+Is rose ke saath main bas itna kehna chahta hoon —  
+tumhari presence meri duniya ko  
+zyada khoobsurat bana deti hai ✨💖
+</p>`,
+
+`<h2>Final Step 💍</h2>
+<p>
+Toh ab ek simple sa sawaal…  
+par dil se 💗  
+Kya tum ye Rose accept karogi? 🌹
+</p>
+<button id="yesBtn" onclick="yes()">YES 💕</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😜</button>`
+];
+
+function nextStep(){
+  if(step < steps.length){
+    document.getElementById("content").innerHTML = steps[step];
+    step++;
+  }
+}
+
+function yes(){
+  document.body.innerHTML = `
+  <h1>She said YES 💖🌹</h1>
+  <div style="font-size:90px">🧸💑🌹</div>
+  <p style="font-size:20px">
+  Ye Rose Day mere liye hamesha special rahega ✨  
+  Thank you is moment ko itna khoobsurat banane ke liye 💕
+  </p>`;
+}
+
+function moveNo(){
+  const b=document.getElementById("noBtn");
+  b.style.left=Math.random()*(window.innerWidth-100)+"px";
+  b.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+<footer>Made with ❤️ only for you</footer>
+
+</body>
+</html>
